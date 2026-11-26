@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internship Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar" id="bar" hidden>
+    <span class="brand">Internship Tracker</span>
+    <div class="who">
+      <span id="who"></span>
+      <button id="logout" class="link" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <h2 id="editor-title">Add application</h2>
+      <label>Company
+        <input name="company" maxlength="100" required>
+      </label>
+      <label>Role
+        <input name="role" maxlength="100" required>
+      </label>
+      <div class="pair">
+        <label>Status
+          <select name="status"></select>
+        </label>
+        <label>Applied on
+          <input name="applied_on" type="date">
+        </label>
+      </div>
+      <label>Location
+        <input name="location" maxlength="100">
+      </label>
+      <label>Posting link
+        <input name="url" type="url" maxlength="300" placeholder="https://">
+      </label>
+      <label>Notes
+        <textarea name="notes" rows="4" maxlength="2000"></textarea>
+      </label>
+      <p class="error" id="editor-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="ghost" id="editor-cancel">Cancel</button>
+        <button type="submit" class="primary">Save application</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

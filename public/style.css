@@ -1,0 +1,299 @@
+:root {
+  --paper: #f3f5f7;
+  --card: #ffffff;
+  --ink: #17202b;
+  --muted: #5a6675;
+  --line: #d5dbe1;
+  --brand: #1e3a5f;
+  --danger: #a63d2f;
+
+  /* One colour per stage; these carry meaning, so they are the only bright colours. */
+  --wishlist: #5b6b7c;
+  --applied: #2f5d8c;
+  --interview: #a35f00;
+  --offer: #1f7a4d;
+  --rejected: #a63d2f;
+
+  font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+h1, h2, h3, p { margin: 0; }
+
+:focus-visible {
+  outline: 3px solid #e0a526;
+  outline-offset: 2px;
+}
+
+/* ---------- shared controls ---------- */
+
+label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+input, select, textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.55rem 0.7rem;
+  border: 1.5px solid #b4bec8;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+textarea { resize: vertical; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+button:disabled { opacity: 0.6; cursor: default; }
+
+.primary {
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+}
+.primary:hover:not(:disabled) { background: #162d4a; }
+
+.ghost {
+  padding: 0.45rem 0.8rem;
+  border: 1.5px solid #b4bec8;
+  background: transparent;
+  color: var(--ink);
+}
+.ghost:hover { background: #e6ebef; }
+.ghost.danger { color: var(--danger); border-color: #d9aaa3; }
+.ghost.danger:hover { background: #f6e4e1; }
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.error {
+  min-height: 1.4rem;
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.hint { font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+
+/* ---------- top bar ---------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 0;
+}
+
+.brand { font-weight: 800; flex: 1 1 auto; font-size: 1.1rem; letter-spacing: -0.01em; }
+.who { white-space: nowrap; display: flex; align-items: center; gap: 0.9rem; font-size: 0.9rem; color: var(--muted); }
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+/* ---------- log in / sign up ---------- */
+
+.auth {
+  max-width: 420px;
+  margin: 8vh auto 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.auth h1 {
+  font-size: clamp(1.9rem, 6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.lede { color: var(--muted); }
+
+.auth-form {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+  padding: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.auth .link { justify-self: start; }
+
+/* ---------- pipeline bar: the one distinctive element ---------- */
+
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.seg {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.9rem 1.1rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--stage);
+  color: #fff;
+  text-align: left;
+}
+
+.seg-count { font-size: 1.9rem; font-weight: 800; line-height: 1; }
+.seg-label { font-size: 0.9rem; font-weight: 600; }
+
+.seg-wishlist { --stage: var(--wishlist); }
+.seg-applied { --stage: var(--applied); }
+.seg-interview { --stage: var(--interview); }
+.seg-offer { --stage: var(--offer); }
+.seg-rejected { --stage: var(--rejected); }
+
+/* When a stage is selected, quiet the others. */
+.pipeline:has(.seg[aria-pressed="true"]) .seg[aria-pressed="false"] { opacity: 0.5; }
+
+/* ---------- toolbar ---------- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.toolbar input[type="search"] { flex: 1 1 220px; }
+.toolbar .primary { margin-left: auto; }
+
+.banner { margin: 0.25rem 0; }
+
+/* ---------- application list ---------- */
+
+.apps {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.application {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--stage);
+  border-radius: 8px;
+}
+
+.stage-wishlist { --stage: var(--wishlist); }
+.stage-applied { --stage: var(--applied); }
+.stage-interview { --stage: var(--interview); }
+.stage-offer { --stage: var(--offer); }
+.stage-rejected { --stage: var(--rejected); }
+
+.application h3 { font-size: 1.05rem; font-weight: 800; }
+.role { color: var(--ink); }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.meta a { color: var(--brand); }
+
+.notes {
+  max-width: 62ch;
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+
+.application-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.status-select {
+  border-color: var(--stage);
+  font-weight: 600;
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 1.5rem;
+  border: 1.5px dashed #b4bec8;
+  border-radius: 10px;
+  color: var(--muted);
+}
+
+/* ---------- add / edit dialog ---------- */
+
+dialog {
+  width: min(520px, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 12px;
+  color: var(--ink);
+}
+
+dialog::backdrop { background: rgba(23, 32, 43, 0.55); }
+
+#editor-form { display: grid; gap: 0.9rem; }
+#editor-form h2 { font-size: 1.25rem; font-weight: 800; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+
+.dialog-actions { display: flex; justify-content: flex-end; gap: 0.6rem; }
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 640px) {
+  .application { flex-direction: column; }
+  .application-actions { justify-content: flex-start; }
+  .pair { grid-template-columns: 1fr; }
+  .toolbar .primary { margin-left: 0; width: 100%; }
+}
